@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>SolarChain | Energy Trading Platform</title>
+
+<link rel="stylesheet" href="/static/style.css">
+
+<script src="https://cdn.jsdelivr.net/npm/ethers@5.7.2/dist/ethers.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</head>
+
+
+<body>
+
+<div class="app-container">
+
+
+<!-- SIDEBAR -->
+
+<div class="sidebar">
+
+<div class="logo">
+⚡ SolarChain
+</div>
+
+<div class="menu">
+
+<button onclick="showSection('dashboard')" class="menu-btn">
+Dashboard
+</button>
+
+<button onclick="showSection('market')" class="menu-btn">
+Energy Market
+</button>
+
+<button onclick="showSection('trades')" class="menu-btn">
+Trade History
+</button>
+
+<button onclick="showSection('analytics')" class="menu-btn">
+Analytics
+</button>
+
+</div>
+
+</div>
+
+
+<!-- MAIN CONTENT -->
+
+<div class="main">
+
+
+<!-- HEADER -->
+
+<div class="header">
+
+<h1>Solar Energy Marketplace</h1>
+
+<div class="wallet">
+
+<button id="connectButton" onclick="connectWallet()">
+Connect Wallet
+</button>
+
+<div id="walletAddress"></div>
+
+</div>
+
+</div>
+
+
+
+<!-- DASHBOARD -->
+
+<div id="dashboard" class="section active">
+
+
+<div class="stats-grid">
+
+<div class="stat-card">
+<h3>Total Energy Listings</h3>
+<p id="totalListings">0</p>
+</div>
+
+<div class="stat-card">
+<h3>Total Trades</h3>
+<p id="totalTrades">0</p>
+</div>
+
+<div class="stat-card">
+<h3>Current Market Price</h3>
+<p id="marketPrice">0</p>
+</div>
+
+<div class="stat-card">
+<h3>Total Supply</h3>
+<p id="totalSupply">0</p>
+</div>
+
+</div>
+
+
+
+<div class="actions-grid">
+
+
+<!-- REGISTER USER -->
+
+<div class="action-card">
+
+<h2>Register User</h2>
+
+<select id="role">
+
+<option value="true">Producer</option>
+
+<option value="false">Consumer</option>
+
+</select>
+
+<button onclick="registerUser()">
+Register
+</button>
+
+</div>
+
+
+
+<!-- LIST ENERGY -->
+
+<div class="action-card">
+
+<h2>List Energy</h2>
+
+<input id="energyAmount" placeholder="Energy Amount (kWh)">
+
+<button onclick="listEnergy()">
+List Energy
+</button>
+
+</div>
+
+
+
+<!-- BUY ENERGY -->
+
+<div class="action-card">
+
+<h2>Buy Energy</h2>
+
+<input id="energyId" placeholder="Energy ID">
+
+<input id="units" placeholder="Units to Buy">
+
+<button onclick="buyEnergy()">
+Buy Energy
+</button>
+
+</div>
+
+
+
+<!-- VIEW TRADE -->
+
+<div class="action-card">
+
+<h2>View Trade</h2>
+
+<input id="tradeId" placeholder="Trade ID">
+
+<button onclick="viewTrade()">
+View Trade
+</button>
+
+<p id="tradeOutput"></p>
+
+</div>
+
+</div>
+
+
+</div>
+
+
+
+<!-- ENERGY MARKET -->
+
+<div id="market" class="section">
+
+
+<h2>Energy Marketplace</h2>
+
+<table id="marketTable">
+
+<thead>
+
+<tr>
+
+<th>ID</th>
+
+<th>Producer</th>
+
+<th>Energy (kWh)</th>
+
+<th>Status</th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+</tbody>
+
+</table>
+
+
+</div>
+
+
+
+<!-- TRADE HISTORY -->
+
+<div id="trades" class="section">
+
+
+<h2>Trade History</h2>
+
+<table id="tradeTable">
+
+<thead>
+
+<tr>
+
+<th>Trade ID</th>
+
+<th>Energy ID</th>
+
+<th>Buyer</th>
+
+<th>Units</th>
+
+<th>Price</th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+</tbody>
+
+</table>
+
+
+</div>
+
+
+
+<!-- ANALYTICS -->
+
+<div id="analytics" class="section">
+
+<h2>Energy Price Trend</h2>
+
+<canvas id="priceChart"></canvas>
+
+</div>
+
+
+
+</div>
+
+</div>
+
+
+
+<script src="/static/app.js"></script>
+
+</body>
+</html>
